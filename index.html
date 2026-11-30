@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CO-CHEAT | Rivals Companion</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080f1b;color:#edf5ff;
+ font-family:Arial,sans-serif;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+}
+.app{
+ width:900px;max-width:95%;min-height:550px;
+ display:grid;grid-template-columns:220px 1fr;
+ background:#0d1726;border:1px solid #1678d2;
+ border-radius:18px;overflow:hidden;
+ box-shadow:0 0 45px #087bff22;
+}
+.sidebar{background:#101b2a;padding:25px 15px}
+.logo{font-size:23px;font-weight:bold;color:#168bff;margin:8px}
+.logo span{color:white}
+.subtitle{font-size:10px;color:#7295b9;margin:12px 8px 30px}
+button{
+ width:100%;padding:14px;margin:5px 0;
+ background:#14243a;border:1px solid #203c5a;
+ border-radius:8px;color:#dcecff;text-align:left;
+ cursor:pointer;font-size:14px;transition:.2s;
+}
+button:hover,button.active{
+ background:#123b66;border-color:#168bff;
+ color:#fff;
+}
+main{padding:35px}
+h1{color:#168bff;font-size:27px}
+.description{color:#91a9c5;line-height:1.6}
+.card{
+ background:#122139;padding:22px;border-radius:12px;
+ border:1px solid #1e3d60;margin-top:18px;
+}
+.status{color:#45dca2;font-size:12px}
+.action{
+ width:auto;background:#0879df;text-align:center;
+ padding:12px 20px;margin-top:15px;
+}
+input[type=range]{width:100%;accent-color:#168bff}
+.footer{font-size:11px;color:#58799c;margin-top:40px}
+@media(max-width:600px){
+ .app{grid-template-columns:1fr}
+ .sidebar{padding:15px}
+ main{padding:22px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="sidebar">
+  <div class="logo">◈ CO-<span>CHEAT</span></div>
+  <div class="subtitle">RIVALS COMPANION • WEB v1.0</div>
+  <button class="active" onclick="page('home',this)">⌂ Dashboard</button>
+  <button onclick="page('aim',this)">◎ Aim Trainer</button>
+  <button onclick="page('fly',this)">✦ Fly Trainer</button>
+  <button onclick="page('stats',this)">▤ Statistics</button>
+  <button onclick="page('settings',this)">⚙ Settings</button>
+  <div class="footer">CO-CHEAT BLUE EDITION<br>Private training panel</div>
+ </aside>
+ <main id="content"></main>
+</div>
+<script>
+const pages={
+ home:{
+  title:"WELCOME BACK!",
+  desc:"Your CO-CHEAT training dashboard.",
+  extra:"<div class='card'><div class='status'>● SYSTEM ONLINE</div><p>CO-CHEAT WEB is ready.</p>Use the menu to explore your training tools.</div>"
+ },
+ aim:{
+  title:"AIM TRAINER",
+  desc:"Practice your mouse accuracy with a local browser training game.",
+  extra:"<div class='card'><p>Target practice</p><p>Click the target as quickly as possible.</p><button class='action' onclick='startAim()'>START TRAINING</button><div id='game'></div></div>"
+ },
+ fly:{
+  title:"FLY TRAINER",
+  desc:"Movement training information.",
+  extra:"<div class='card'>Flight practice is available in your own Roblox Studio test environment. This website does not control Rivals.</div>"
+ },
+ stats:{
+  title:"STATISTICS",
+  desc:"Your local training statistics.",
+  extra:"<div class='card'>Training sessions: <span id='sessions'>0</span><br><br>Targets hit: <span id='hits'>0</span></div>"
+ },
+ settings:{
+  title:"SETTINGS",
+  desc:"Customize your CO-CHEAT experience.",
+  extra:"<div class='card'>Interface brightness<br><input type='range' min='50' max='100' value='100' oninput='document.body.style.opacity=this.value/100'><p>Theme: Blue / Black</p><p>Version: 1.0</p></div>"
+ }
+};
+let sessions=0,hits=0;
+function page(name,button){
+ document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+ const p=pages[name];
+ document.getElementById('content').innerHTML=
+ `<h1>${p.title}</h1><p class="description">${p.desc}</p>${p.extra}`;
+}
+function startAim(){
+ sessions++;
+ document.getElementById('sessions').textContent=sessions;
+ const game=document.getElementById('game');
+ game.innerHTML='<div style="margin-top:20px;background:#080f1b;height:180px;position:relative;border-radius:10px;overflow:hidden" id="arena"><button id="target" style="position:absolute;width:38px;height:38px;border-radius:50%;background:#168bff;border:3px solid white;padding:0;text-align:center">●</button></div><p id="score">Hits: 0</p>';
+ let score=0;
+ const arena=document.getElementById('arena');
+ const target=document.getElementById('target');
+ function move(){
+  target.style.left=Math.random()*(arena.clientWidth-40)+'px';
+  target.style.top=Math.random()*(arena.clientHeight-40)+'px';
+ }
+ target.onclick=()=>{
+  score++;hits++;
+  document.getElementById('score').textContent='Hits: '+score;
+  move();
+ };
+ move();
+}
+page('home');
+</script>
+</body>
+</html>
