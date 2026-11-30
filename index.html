@@ -2,6 +2,11 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
+ 
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#080f1b">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CO-CHEAT | Rivals Companion</title>
@@ -125,5 +130,16 @@ function startAim(){
 }
 page('home');
 </script>
+ 
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("CO-CHEAT ready!"))
+      .catch(error => console.error(error));
+  });
+}
+</script>
+
 </body>
 </html>
